@@ -5,10 +5,9 @@ import { GeistMono } from "geist/font/mono"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Atul Krishna - Full-Stack Developer & Innovation Engineer",
+  title: "Atul Krishna - Aspiring Full-Stack Developer & Data Analyst",
   description:
     "Portfolio of Atul Krishna - Full-Stack Developer specializing in modern web technologies and innovative solutions.",
-  generator: "v0.app",
 }
 
 export default function RootLayout({

@@ -49,15 +49,15 @@ export function About() {
           {/* Stats Cards */}
           <div className="grid grid-cols-2 gap-4">
             <Card className="p-6 text-center border-purple-500/20 bg-card/50 backdrop-blur-sm">
-              <div className="text-3xl font-bold text-purple-400 mb-2">50+</div>
+              <div className="text-3xl font-bold text-purple-400 mb-2">10+</div>
               <div className="text-sm text-muted-foreground">Projects Completed</div>
             </Card>
             <Card className="p-6 text-center border-purple-500/20 bg-card/50 backdrop-blur-sm">
-              <div className="text-3xl font-bold text-purple-400 mb-2">5+</div>
-              <div className="text-sm text-muted-foreground">Years Experience</div>
+              <div className="text-3xl font-bold text-purple-400 mb-2">2+</div>
+              <div className="text-sm text-muted-foreground">Years Experience in Oraganizing Hackathons</div>
             </Card>
             <Card className="p-6 text-center border-purple-500/20 bg-card/50 backdrop-blur-sm">
-              <div className="text-3xl font-bold text-purple-400 mb-2">15+</div>
+              <div className="text-3xl font-bold text-purple-400 mb-2">10+</div>
               <div className="text-sm text-muted-foreground">Technologies</div>
             </Card>
             <Card className="p-6 text-center border-purple-500/20 bg-card/50 backdrop-blur-sm">
