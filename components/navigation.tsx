@@ -1,5 +1,6 @@
 "use client"
 
+import type React from "react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
@@ -16,12 +17,29 @@ export function Navigation() {
     { href: "#contact", name: "Contact" },
   ]
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault()
+    setIsOpen(false)
+    if (href === "#" || href === "#home") {
+      window.scrollTo({ top: 0, behavior: "smooth" })
+      return
+    }
+    const targetElement = document.querySelector(href)
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: "smooth", block: "start" })
+    }
+  }
+
   return (
     <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-[#415a77]/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0">
-            <a href="#" className="text-2xl font-bold font-mono tracking-tighter">
+            <a 
+              href="#home" 
+              onClick={(e) => handleNavClick(e, "#home")}
+              className="text-2xl font-bold font-mono tracking-tighter"
+            >
               Atul <span className="text-[#778da9]">Krishna</span>
             </a>
           </div>
@@ -33,7 +51,8 @@ export function Navigation() {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-muted-foreground hover:text-[#778da9] transition-colors duration-200 text-sm font-medium"
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className="text-muted-foreground hover:text-[#778da9] transition-colors duration-200 text-sm font-medium cursor-pointer"
                 >
                   {item.name}
                 </a>
@@ -57,8 +76,8 @@ export function Navigation() {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="block px-3 py-2 text-muted-foreground hover:text-[#778da9] transition-colors duration-200 text-sm font-medium"
-                  onClick={() => setIsOpen(false)}
+                  className="block px-3 py-2 text-muted-foreground hover:text-[#778da9] transition-colors duration-200 text-sm font-medium cursor-pointer"
+                  onClick={(e) => handleNavClick(e, item.href)}
                 >
                   {item.name}
                 </a>

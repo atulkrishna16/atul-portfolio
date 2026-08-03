@@ -8,22 +8,6 @@ import { InteractiveBackground } from "@/components/interactive-background"
 export function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-16 overflow-hidden">
-      {/* Background GIF/Video Layer */}
-      <div 
-        className="absolute inset-0 pointer-events-none overflow-hidden" 
-        style={{ zIndex: 0 }}
-      >
-        <img
-          src="/reblog-bg.gif"
-          alt="Background media"
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          className="opacity-50 filter brightness-100 contrast-105 select-none"
-        />
-        <div 
-          className="absolute inset-0" 
-          style={{ background: "linear-gradient(to bottom, rgba(13, 27, 42, 0.3), rgba(13, 27, 42, 0.65) 60%, rgba(13, 27, 42, 0.95))" }}
-        />
-      </div>
       <InteractiveBackground />
       <div className="relative max-w-4xl mx-auto text-center" style={{ zIndex: 10 }}>
         <motion.div 
