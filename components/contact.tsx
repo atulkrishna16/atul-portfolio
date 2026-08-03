@@ -54,19 +54,19 @@ export function Contact() {
     {
       icon: Mail,
       label: "Email",
-      value: "atul.krishna@example.com",
-      href: "mailto:atul.krishna@example.com",
+      value: "atul.krishna1608@gmail.com",
+      href: "mailto:atul.krishna1608@gmail.com",
     },
     {
       icon: Phone,
       label: "Phone",
-      value: "+1 (555) 123-4567",
-      href: "tel:+15551234567",
+      value: "+91 98477 10411",
+      href: "tel:+919847710411",
     },
     {
       icon: MapPin,
       label: "Location",
-      value: "San Francisco, CA",
+      value: "India",
       href: "#",
     },
   ]
@@ -76,7 +76,7 @@ export function Contact() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Get In <span className="text-purple-400">Touch</span>
+            Get In <span className="text-[#778da9]">Touch</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Ready to bring your ideas to life? Let's discuss your next project and create something amazing together.
@@ -98,15 +98,15 @@ export function Contact() {
               {contactInfo.map((info, index) => (
                 <div key={index} className="flex items-center space-x-4">
                   <div className="flex-shrink-0">
-                    <div className="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center border border-purple-500/20">
-                      <info.icon className="w-5 h-5 text-purple-400" />
+                    <div className="w-12 h-12 bg-[#778da9]/10 rounded-lg flex items-center justify-center border border-[#415a77]/20">
+                      <info.icon className="w-5 h-5 text-[#778da9]" />
                     </div>
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">{info.label}</p>
                     <a
                       href={info.href}
-                      className="text-foreground hover:text-purple-400 transition-colors duration-200 font-medium"
+                      className="text-foreground hover:text-[#778da9] transition-colors duration-200 font-medium"
                     >
                       {info.value}
                     </a>
@@ -116,7 +116,7 @@ export function Contact() {
             </div>
 
             {/* Availability Status */}
-            <Card className="border-purple-500/20 bg-card/50 backdrop-blur-sm">
+            <Card className="border-[#415a77]/20 bg-card/50 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle className="text-lg text-foreground flex items-center">
                   <div className="w-3 h-3 bg-green-400 rounded-full mr-3 animate-pulse"></div>
@@ -131,7 +131,7 @@ export function Contact() {
           </div>
 
           {/* Contact Form */}
-          <Card className="border-purple-500/20 bg-card/50 backdrop-blur-sm">
+          <Card className="border-[#415a77]/20 bg-card/50 backdrop-blur-sm">
             <CardHeader>
               <CardTitle className="text-xl text-foreground">Send a Message</CardTitle>
               <CardDescription>Fill out the form below and I'll get back to you as soon as possible.</CardDescription>
@@ -149,7 +149,7 @@ export function Contact() {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="border-purple-500/20 bg-background/50 focus:border-purple-400 focus:ring-purple-400/20"
+                      className="border-[#415a77]/20 bg-background/50 focus:border-[#778da9] focus:ring-[#778da9]/20"
                       placeholder="Your full name"
                     />
                   </div>
@@ -164,7 +164,7 @@ export function Contact() {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="border-purple-500/20 bg-background/50 focus:border-purple-400 focus:ring-purple-400/20"
+                      className="border-[#415a77]/20 bg-background/50 focus:border-[#778da9] focus:ring-[#778da9]/20"
                       placeholder="your.email@example.com"
                     />
                   </div>
@@ -196,7 +196,7 @@ export function Contact() {
                     onChange={handleInputChange}
                     required
                     rows={5}
-                    className="border-purple-500/20 bg-background/50 focus:border-purple-400 focus:ring-purple-400/20 resize-none"
+                    className="border-[#415a77]/20 bg-background/50 focus:border-[#778da9] focus:ring-[#778da9]/20 resize-none"
                     placeholder="Tell me about your project, ideas, or just say hello..."
                   />
                 </div>
@@ -204,7 +204,7 @@ export function Contact() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-purple-600 hover:bg-purple-700 text-white shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-[#778da9] hover:bg-[#415a77] text-white shadow-lg shadow-[#778da9]/25 hover:shadow-[#778da9]/40 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
