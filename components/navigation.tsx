@@ -31,16 +31,16 @@ export function Navigation() {
   }
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-[#415a77]/20">
+    <nav className="fixed top-0 w-full z-50 bg-black/70 backdrop-blur-xl border-b border-[#1C1C1E]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0">
             <a 
               href="#home" 
               onClick={(e) => handleNavClick(e, "#home")}
-              className="text-2xl font-bold font-mono tracking-tighter"
+              className="text-xl font-bold font-mono tracking-tighter text-white"
             >
-              Atul <span className="text-[#778da9]">Krishna</span>
+              Atul <span className="text-white/60">Krishna</span>
             </a>
           </div>
 
@@ -52,7 +52,7 @@ export function Navigation() {
                   key={item.name}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className="text-muted-foreground hover:text-[#778da9] transition-colors duration-200 text-sm font-medium cursor-pointer"
+                  className="text-[#A1A1A6] hover:text-white transition-colors duration-200 text-sm font-medium cursor-pointer"
                 >
                   {item.name}
                 </a>
@@ -62,7 +62,7 @@ export function Navigation() {
 
           {/* Mobile menu button */}
           <div className="md:hidden">
-            <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)}>
+            <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)} className="text-white hover:bg-white/10">
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
           </div>
@@ -71,12 +71,12 @@ export function Navigation() {
         {/* Mobile menu */}
         {isOpen && (
           <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-background/95 backdrop-blur-md border-t border-[#415a77]/20">
+            <div className="px-2 pt-2 pb-3 space-y-1 bg-black/95 backdrop-blur-xl border-t border-[#1C1C1E]">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="block px-3 py-2 text-muted-foreground hover:text-[#778da9] transition-colors duration-200 text-sm font-medium cursor-pointer"
+                  className="block px-3 py-2 text-[#A1A1A6] hover:text-white transition-colors duration-200 text-sm font-medium cursor-pointer"
                   onClick={(e) => handleNavClick(e, item.href)}
                 >
                   {item.name}

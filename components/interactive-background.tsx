@@ -18,8 +18,6 @@ export function InteractiveBackground() {
     let particles: Particle[] = []
     let mouse = { x: 0, y: 0, radius: 150 }
 
-    const isDark = theme === 'dark' || theme === 'system' // Default to darkish behavior if system
-
     const resizeCanvas = () => {
       canvas.width = window.innerWidth
       canvas.height = window.innerHeight
@@ -40,10 +38,10 @@ export function InteractiveBackground() {
         this.y = y
         this.baseX = x
         this.baseY = y
-        this.size = Math.random() * 2 + 1
+        this.size = Math.random() * 1.5 + 1
         this.density = (Math.random() * 30) + 1
-        // Configurable palette for particles (light blue/grey)
-        const colors = ['#778da9', '#415a77', '#e0e1dd']
+        // Apple monochrome particle palette (glowing white & sheer silver)
+        const colors = ['#FFFFFF', '#E0E0E0', '#8E8E93']
         this.color = colors[Math.floor(Math.random() * colors.length)]
       }
 
@@ -57,7 +55,6 @@ export function InteractiveBackground() {
       }
 
       update() {
-        // Mouse interaction
         let dx = mouse.x - this.x
         let dy = mouse.y - this.y
         let distance = Math.sqrt(dx * dx + dy * dy)
@@ -86,8 +83,7 @@ export function InteractiveBackground() {
 
     const initParticles = () => {
       particles = []
-      // Adjust particle count based on screen size
-      const numberOfParticles = (canvas.width * canvas.height) / 9000
+      const numberOfParticles = (canvas.width * canvas.height) / 10000
       for (let i = 0; i < numberOfParticles; i++) {
         let x = Math.random() * canvas.width
         let y = Math.random() * canvas.height
@@ -103,7 +99,6 @@ export function InteractiveBackground() {
         particles[i].draw()
         particles[i].update()
         
-        // Draw connections
         for (let j = i; j < particles.length; j++) {
             let dx = particles[i].x - particles[j].x
             let dy = particles[i].y - particles[j].y
@@ -111,10 +106,9 @@ export function InteractiveBackground() {
             
             if (distance < 100) {
                 ctx.beginPath()
-                // Dynamic opacity based on distance
                 let opacity = 1 - (distance / 100)
-                ctx.strokeStyle = `rgba(119, 141, 169, ${opacity * 0.4})` // Hex #778da9
-                ctx.lineWidth = 1
+                ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.2})`
+                ctx.lineWidth = 0.8
                 ctx.moveTo(particles[i].x, particles[i].y)
                 ctx.lineTo(particles[j].x, particles[j].y)
                 ctx.stroke()
@@ -147,7 +141,7 @@ export function InteractiveBackground() {
     <canvas
       ref={canvasRef}
       style={{ zIndex: 5 }}
-      className="absolute inset-0 w-full h-full pointer-events-none opacity-50"
+      className="absolute inset-0 w-full h-full pointer-events-none opacity-40"
     />
   )
 }

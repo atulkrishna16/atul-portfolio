@@ -7,22 +7,37 @@ export function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    // Simulate loading time or wait for resources
+    if (typeof window !== "undefined") {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual"
+      }
+      window.scrollTo(0, 0)
+    }
+
     const timer = setTimeout(() => {
       setIsLoading(false)
+      if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+      }
     }, 2500)
 
     return () => clearTimeout(timer)
   }, [])
 
   return (
-    <AnimatePresence>
+    <AnimatePresence
+      onExitComplete={() => {
+        if (typeof window !== "undefined") {
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+        }
+      }}
+    >
       {isLoading && (
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black"
         >
           <div className="relative flex flex-col items-center">
             {/* Pulsing Code Brackets */}
@@ -35,14 +50,14 @@ export function LoadingScreen() {
                 <motion.span 
                     animate={{ x: [-10, 0, -10] }}
                     transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-                    className="text-4xl sm:text-6xl font-bold text-[#778da9] mr-2"
+                    className="text-4xl sm:text-6xl font-bold text-white mr-2 font-mono"
                 >
                     &lt;
                 </motion.span>
                 <motion.span 
                     animate={{ x: [10, 0, 10] }}
                     transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-                    className="text-4xl sm:text-6xl font-bold text-[#778da9] ml-2"
+                    className="text-4xl sm:text-6xl font-bold text-white ml-2 font-mono"
                 >
                     /&gt;
                 </motion.span>
@@ -54,19 +69,19 @@ export function LoadingScreen() {
                 initial={{ y: 100 }}
                 animate={{ y: 0 }}
                 transition={{ delay: 0.5, duration: 0.8, type: "spring" }}
-                className="text-3xl sm:text-5xl font-bold tracking-tighter"
+                className="text-3xl sm:text-5xl font-bold tracking-tight"
                 >
-                <span className="text-foreground">Atul </span>
-                <span className="text-[#415a77]">Krishna</span>
+                <span className="text-white/60">Atul </span>
+                <span className="text-white">Krishna</span>
                 </motion.h1>
             </div>
             
             {/* Loading Bar */}
             <motion.div 
                 initial={{ width: 0 }}
-                animate={{ width: 200 }}
+                animate={{ width: 180 }}
                 transition={{ delay: 1, duration: 1.5, ease: "easeInOut" }}
-                className="h-1 bg-[#778da9] mt-4 rounded-full"
+                className="h-0.5 bg-white mt-6 rounded-full"
             />
           </div>
         </motion.div>

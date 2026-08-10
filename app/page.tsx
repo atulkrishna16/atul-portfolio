@@ -6,22 +6,20 @@ import { Projects } from "@/components/projects"
 import { Contact } from "@/components/contact"
 import { Navigation } from "@/components/navigation"
 import { LoadingScreen } from "@/components/loading-screen"
-import Balatro from "@/components/Balatro"
+import Plasma from "@/components/Plasma"
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
-      {/* Full-Website Fixed Balatro Shader Background */}
+    <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-white selection:text-black">
+      {/* Full-Website Dynamic White Plasma Shader Background */}
       <div className="fixed inset-0 pointer-events-auto z-0 opacity-40">
-        <Balatro
-          isRotate={false}
-          mouseInteraction={false}
-          clickInteraction={true}
-          spinSpeed={2.0}
-          pixelFilter={700}
-          color1="#778da9"
-          color2="#1b263b"
-          color3="#0d1b2a"
+        <Plasma 
+          color="#FFFFFF"
+          speed={0.5}
+          direction="forward"
+          scale={1.1}
+          opacity={0.65}
+          mouseInteractive={true}
         />
       </div>
 

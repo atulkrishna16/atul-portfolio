@@ -33,21 +33,57 @@ export function Contact() {
     e.preventDefault()
     setIsSubmitting(true)
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    const mailtoFallback = () => {
+      const mailtoUrl = `mailto:atul.krishna1608@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Hi Atul,\n\n${formData.message}\n\nFrom: ${formData.name} (${formData.email})`)}`
+      window.location.href = mailtoUrl
+      toast({
+        title: "Opening Email Client...",
+        description: "Opening your default email app to send your message directly to Atul.",
+      })
+    }
 
-    toast({
-      title: "Message sent successfully!",
-      description: "Thank you for reaching out. I'll get back to you soon.",
-    })
+    try {
+      const backendUrl = process.env.NEXT_PUBLIC_API_URL
+      if (!backendUrl) {
+        mailtoFallback()
+        return
+      }
 
-    setFormData({
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    })
-    setIsSubmitting(false)
+      const response = await fetch(`${backendUrl}/api/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      })
+
+      const data = await response.json()
+
+      if (response.ok && data.success) {
+        toast({
+          title: "Message sent successfully!",
+          description: data.message || "Thank you for reaching out. I'll get back to you soon.",
+        })
+
+        setFormData({
+          name: "",
+          email: "",
+          subject: "",
+          message: "",
+        })
+      } else {
+        const errorMsg = data.errors ? data.errors.join(", ") : (data.message || "Failed to send message.")
+        toast({
+          variant: "destructive",
+          title: "Submission failed",
+          description: errorMsg,
+        })
+      }
+    } catch (err) {
+      mailtoFallback()
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const contactInfo = [
@@ -72,14 +108,14 @@ export function Contact() {
   ]
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Get In <span className="text-[#778da9]">Touch</span>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
+            Get In <span className="text-white/60">Touch</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ready to bring your ideas to life? Let's discuss your next project and create something amazing together.
+          <p className="text-base sm:text-lg text-[#A1A1A6] max-w-2xl mx-auto font-light">
+            Ready to bring your ideas to life? Let's discuss your next project and create something extraordinary together.
           </p>
         </div>
 
@@ -87,10 +123,10 @@ export function Contact() {
           {/* Contact Information */}
           <div className="space-y-8">
             <div>
-              <h3 className="text-2xl font-semibold text-foreground mb-4">Let's Connect</h3>
-              <p className="text-muted-foreground leading-relaxed mb-8">
+              <h3 className="text-2xl font-bold text-white tracking-tight mb-4">Let's Connect</h3>
+              <p className="text-[#A1A1A6] leading-relaxed mb-8 font-light">
                 I'm always excited to work on new projects and collaborate with innovative teams. Whether you have a
-                specific project in mind or just want to explore possibilities, I'd love to hear from you.
+                specific inquiry or just want to explore possibilities, feel free to reach out.
               </p>
             </div>
 
@@ -98,15 +134,15 @@ export function Contact() {
               {contactInfo.map((info, index) => (
                 <div key={index} className="flex items-center space-x-4">
                   <div className="flex-shrink-0">
-                    <div className="w-12 h-12 bg-[#778da9]/10 rounded-lg flex items-center justify-center border border-[#415a77]/20">
-                      <info.icon className="w-5 h-5 text-[#778da9]" />
+                    <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center border border-white/10 text-white">
+                      <info.icon className="w-5 h-5" />
                     </div>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">{info.label}</p>
+                    <p className="text-xs text-[#A1A1A6] uppercase tracking-wider font-mono">{info.label}</p>
                     <a
                       href={info.href}
-                      className="text-foreground hover:text-[#778da9] transition-colors duration-200 font-medium"
+                      className="text-white hover:text-white/80 transition-colors duration-200 font-medium text-base"
                     >
                       {info.value}
                     </a>
@@ -116,31 +152,30 @@ export function Contact() {
             </div>
 
             {/* Availability Status */}
-            <Card className="border-[#415a77]/20 bg-card/50 backdrop-blur-sm">
+            <Card className="border-[#1C1C1E] bg-[#0D0D0E]/60 backdrop-blur-md rounded-2xl">
               <CardHeader>
-                <CardTitle className="text-lg text-foreground flex items-center">
-                  <div className="w-3 h-3 bg-green-400 rounded-full mr-3 animate-pulse"></div>
+                <CardTitle className="text-base font-semibold text-white flex items-center">
+                  <div className="w-2.5 h-2.5 bg-emerald-400 rounded-full mr-3 animate-pulse"></div>
                   Available for Projects
                 </CardTitle>
-                <CardDescription>
-                  Currently accepting new freelance projects and full-time opportunities. Expected response time: 24-48
-                  hours.
+                <CardDescription className="text-xs text-[#A1A1A6] font-light">
+                  Currently accepting new freelance projects and full-time opportunities. Expected response time: 24-48 hours.
                 </CardDescription>
               </CardHeader>
             </Card>
           </div>
 
           {/* Contact Form */}
-          <Card className="border-[#415a77]/20 bg-card/50 backdrop-blur-sm">
+          <Card className="border-[#1C1C1E] bg-[#0D0D0E]/60 backdrop-blur-md rounded-2xl shadow-xl shadow-black/40">
             <CardHeader>
-              <CardTitle className="text-xl text-foreground">Send a Message</CardTitle>
-              <CardDescription>Fill out the form below and I'll get back to you as soon as possible.</CardDescription>
+              <CardTitle className="text-xl font-bold text-white tracking-tight">Send a Message</CardTitle>
+              <CardDescription className="text-xs text-[#A1A1A6] font-light">Fill out the form below and I'll get back to you as soon as possible.</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="name" className="text-foreground">
+                    <Label htmlFor="name" className="text-xs uppercase tracking-wider font-mono text-[#A1A1A6]">
                       Name *
                     </Label>
                     <Input
@@ -149,12 +184,12 @@ export function Contact() {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="border-[#415a77]/20 bg-background/50 focus:border-[#778da9] focus:ring-[#778da9]/20"
+                      className="border-[#1C1C1E] bg-[#161618] text-white focus:border-white/40 focus:ring-white/10 rounded-xl"
                       placeholder="Your full name"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email" className="text-foreground">
+                    <Label htmlFor="email" className="text-xs uppercase tracking-wider font-mono text-[#A1A1A6]">
                       Email *
                     </Label>
                     <Input
@@ -164,14 +199,14 @@ export function Contact() {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="border-[#415a77]/20 bg-background/50 focus:border-[#778da9] focus:ring-[#778da9]/20"
+                      className="border-[#1C1C1E] bg-[#161618] text-white focus:border-white/40 focus:ring-white/10 rounded-xl"
                       placeholder="your.email@example.com"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="subject" className="text-foreground">
+                  <Label htmlFor="subject" className="text-xs uppercase tracking-wider font-mono text-[#A1A1A6]">
                     Subject *
                   </Label>
                   <Input
@@ -180,13 +215,13 @@ export function Contact() {
                     value={formData.subject}
                     onChange={handleInputChange}
                     required
-                    className="border-purple-500/20 bg-background/50 focus:border-purple-400 focus:ring-purple-400/20"
+                    className="border-[#1C1C1E] bg-[#161618] text-white focus:border-white/40 focus:ring-white/10 rounded-xl"
                     placeholder="What's this about?"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="message" className="text-foreground">
+                  <Label htmlFor="message" className="text-xs uppercase tracking-wider font-mono text-[#A1A1A6]">
                     Message *
                   </Label>
                   <Textarea
@@ -196,7 +231,7 @@ export function Contact() {
                     onChange={handleInputChange}
                     required
                     rows={5}
-                    className="border-[#415a77]/20 bg-background/50 focus:border-[#778da9] focus:ring-[#778da9]/20 resize-none"
+                    className="border-[#1C1C1E] bg-[#161618] text-white focus:border-white/40 focus:ring-white/10 resize-none rounded-xl"
                     placeholder="Tell me about your project, ideas, or just say hello..."
                   />
                 </div>
@@ -204,11 +239,11 @@ export function Contact() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#778da9] hover:bg-[#415a77] text-white shadow-lg shadow-[#778da9]/25 hover:shadow-[#778da9]/40 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-white hover:bg-[#E0E0E0] text-black rounded-full font-medium shadow-lg shadow-white/10 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
-                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
+                      <div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin mr-2" />
                       Sending...
                     </>
                   ) : (

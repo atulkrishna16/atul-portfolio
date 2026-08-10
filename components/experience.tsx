@@ -41,21 +41,21 @@ export function Experience() {
   ]
 
   return (
-    <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8">
+    <section id="experience" className="py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Professional <span className="text-[#778da9]">Experience</span>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
+            Professional <span className="text-white/60">Experience</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            My career history and academic internships in AI research, startup ecosystems, and tech community leadership
+          <p className="text-base sm:text-lg text-[#A1A1A6] max-w-2xl mx-auto font-light">
+            Career history and research internships in AI research, startup ecosystems, and tech community leadership
           </p>
         </div>
 
         <div className="relative max-w-4xl mx-auto">
-          {/* Central Line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-[#415a77]/30 -translate-x-1/2 hidden md:block" />
-          <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-[#415a77]/30 md:hidden" />
+          {/* Central Timeline Line */}
+          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[1px] bg-[#1C1C1E] -translate-x-1/2 hidden md:block" />
+          <div className="absolute left-4 top-0 bottom-0 w-[1px] bg-[#1C1C1E] md:hidden" />
 
           <div className="space-y-12">
             {experiences.map((exp, index) => {
@@ -72,42 +72,41 @@ export function Experience() {
                   } items-start md:items-center`}
                 >
                   {/* Timeline Dot */}
-                  <div className="absolute left-4 md:left-1/2 w-6 h-6 rounded-full bg-background border-4 border-[#778da9] -translate-x-1/2 z-10 flex items-center justify-center">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#778da9]" />
+                  <div className="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-black border-2 border-white -translate-x-1/2 z-10 flex items-center justify-center">
+                    <div className="w-1 h-1 rounded-full bg-white" />
                   </div>
 
-                  {/* Spacer or Card Container */}
+                  {/* Card Container */}
                   <div className="w-full md:w-1/2 pl-12 md:pl-0 md:px-8">
-                    <Card className="p-6 border-[#415a77]/20 bg-card/50 backdrop-blur-sm hover:border-[#778da9]/40 hover:shadow-xl hover:shadow-[#778da9]/5 transition-all duration-300">
-                      <div className="flex items-center gap-2 mb-3">
-                        <Briefcase className="w-4 h-4 text-[#778da9]" />
-                        <h3 className="text-xl font-bold text-foreground">{exp.role}</h3>
+                    <Card className="p-6 border-[#1C1C1E] bg-[#0D0D0E]/60 backdrop-blur-md hover:border-white/20 transition-all duration-300 rounded-2xl shadow-xl shadow-black/40">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Briefcase className="w-4 h-4 text-white/80" />
+                        <h3 className="text-lg font-semibold text-white tracking-tight">{exp.role}</h3>
                       </div>
                       
-                      <h4 className="text-base font-semibold text-[#778da9] mb-4">{exp.company}</h4>
+                      <h4 className="text-sm font-medium text-[#A1A1A6] mb-4">{exp.company}</h4>
                       
-                      <div className="flex flex-wrap gap-4 text-xs text-muted-foreground mb-4">
-                        <div className="flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5" />
+                      <div className="flex flex-wrap gap-4 text-xs font-mono text-[#A1A1A6] mb-4">
+                        <div className="flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded-full border border-[#1C1C1E]">
+                          <Calendar className="w-3 h-3 text-white/70" />
                           <span>{exp.period}</span>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5" />
+                        <div className="flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded-full border border-[#1C1C1E]">
+                          <MapPin className="w-3 h-3 text-white/70" />
                           <span>{exp.location}</span>
                         </div>
                       </div>
 
-                      <ul className="space-y-2.5 text-sm text-muted-foreground">
+                      <ul className="space-y-2.5 text-sm text-[#A1A1A6] font-light">
                         {exp.bullets.map((bullet, bIdx) => {
-                          // Handle bold text in markdown-like format inside bullets
                           const parts = bullet.split(/\*\*(.*?)\*\*/)
                           return (
                             <li key={bIdx} className="leading-relaxed flex items-start gap-2.5">
-                              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#778da9] flex-shrink-0" />
+                              <span className="mt-2 w-1 h-1 rounded-full bg-white/60 flex-shrink-0" />
                               <span className="flex-1">
                                 {parts.map((part, pIdx) =>
                                   pIdx % 2 === 1 ? (
-                                    <strong key={pIdx} className="text-foreground font-semibold">{part}</strong>
+                                    <strong key={pIdx} className="text-white font-medium">{part}</strong>
                                   ) : (
                                     part
                                   )
