@@ -30,7 +30,7 @@ export function About() {
                 </div>
                 <div className="flex items-center space-x-2">
                   <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
-                  <span className="text-xs text-[#A1A1A6] uppercase tracking-wider font-mono">Computer Vision</span>
+                  <span className="text-xs text-[#A1A1A6] uppercase tracking-wider font-mono">Web Development</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
@@ -49,12 +49,12 @@ export function About() {
                 <div className="text-xs uppercase tracking-widest text-[#A1A1A6] font-mono">Club Participants</div>
               </Card>
               <Card className="p-6 text-center border-[#1C1C1E] bg-[#0D0D0E]/60 backdrop-blur-md hover:border-white/20 transition-all duration-300 rounded-2xl">
-                <div className="text-3xl font-bold text-white mb-1">Top 5%</div>
-                <div className="text-xs uppercase tracking-widest text-[#A1A1A6] font-mono">Startup Fellowship</div>
+                <div className="text-3xl font-bold text-white mb-1">2+</div>
+                <div className="text-xs uppercase tracking-widest text-[#A1A1A6] font-mono">Startup Experiences</div>
               </Card>
               <Card className="p-6 text-center border-[#1C1C1E] bg-[#0D0D0E]/60 backdrop-blur-md hover:border-white/20 transition-all duration-300 rounded-2xl">
-                <div className="text-3xl font-bold text-white mb-1">5 Major</div>
-                <div className="text-xs uppercase tracking-widest text-[#A1A1A6] font-mono">Projects</div>
+                <div className="text-3xl font-bold text-white mb-1">5+</div>
+                <div className="text-xs uppercase tracking-widest text-[#A1A1A6] font-mono">Hackathons</div>
               </Card>
             </div>
           </div>

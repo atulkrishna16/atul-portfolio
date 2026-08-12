@@ -13,7 +13,7 @@ export function Experience() {
       period: "Jan 2025 — Present",
       bullets: [
         "Scaled club membership by **40%** in 6 months (35 to 50+ students) through structured onboarding and outreach campaigns.",
-        "Delivered **3 hackathons** and **8+ workshops** for **2,500+ cumulative participants**, managing logistics, sponsorships, and speaker pipelines.",
+        "Delivered **5+ hackathons** and **8+ workshops** for **2,500+ cumulative participants**, managing logistics, sponsorships, and speaker pipelines.",
         "Mentored **20+ junior members** on open-source contributions and internship prep, several of whom secured technical roles."
       ]
     },

@@ -31,21 +31,11 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-lg sm:text-xl lg:text-2xl text-[#E5E5EA] italic font-serif font-light tracking-wide max-w-3xl mx-auto leading-relaxed opacity-85"
+              className="text-sm sm:text-xl lg:text-2xl text-[#E5E5EA] italic font-serif font-light tracking-wide max-w-3xl mx-auto leading-relaxed opacity-85"
             >
               Stripped to the essentials. Built to scale.
             </motion.p>
           </div>
-
-          {/* Description */}
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-base sm:text-lg text-[#A1A1A6] max-w-2xl mx-auto leading-relaxed font-light"
-          >
-            Pre-final year Electronics and Computer Science student at VIT Chennai (GPA: 8.65/10) specializing in AI/ML and deep learning. Seeking AI/ML or SDE internships to solve real-world problems at scale.
-          </motion.p>
 
           {/* CTA Buttons */}
           <motion.div 
